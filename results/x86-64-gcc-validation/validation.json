@@ -1,0 +1,102 @@
+{
+  "architecture": "x86_64",
+  "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "timestamp": "2026-12-03T17:07:29.231278+00:00",
+  "listings": {
+    "carry-wide-O0.s": {
+      "target": "x86_64",
+      "flags": [
+        "-O0",
+        "-std=c11",
+        "-S"
+      ]
+    },
+    "engine-wide-O0.s": {
+      "target": "x86_64",
+      "flags": [
+        "-O0",
+        "-std=c11",
+        "-S"
+      ]
+    },
+    "engine-shift-add-O0.s": {
+      "target": "x86_64",
+      "flags": [
+        "-O0",
+        "-std=c11",
+        "-S",
+        "-DCRYPTOSHIELD_SHIFT_ADD"
+      ]
+    },
+    "carry-wide-O2.s": {
+      "target": "x86_64",
+      "flags": [
+        "-O2",
+        "-std=c11",
+        "-S"
+      ]
+    },
+    "engine-wide-O2.s": {
+      "target": "x86_64",
+      "flags": [
+        "-O2",
+        "-std=c11",
+        "-S"
+      ]
+    },
+    "engine-shift-add-O2.s": {
+      "target": "x86_64",
+      "flags": [
+        "-O2",
+        "-std=c11",
+        "-S",
+        "-DCRYPTOSHIELD_SHIFT_ADD"
+      ]
+    },
+    "carry-wide-O3.s": {
+      "target": "x86_64",
+      "flags": [
+        "-O3",
+        "-std=c11",
+        "-S"
+      ]
+    },
+    "engine-wide-O3.s": {
+      "target": "x86_64",
+      "flags": [
+        "-O3",
+        "-std=c11",
+        "-S"
+      ]
+    },
+    "engine-shift-add-O3.s": {
+      "target": "x86_64",
+      "flags": [
+        "-O3",
+        "-std=c11",
+        "-S",
+        "-DCRYPTOSHIELD_SHIFT_ADD"
+      ]
+    },
+    "carry-x86-32-O2.s": {
+      "target": "x86 32-bit",
+      "flags": [
+        "-m32",
+        "-O2",
+        "-ffreestanding",
+        "-S"
+      ]
+    }
+  },
+  "tools": {
+    "dudect": {
+      "state": "Unavailable",
+      "reason": "Requires upstream native/vendor/dudect.h on x86-64."
+    },
+    "ctgrind": {
+      "state": "Unavailable",
+      "reason": "Valgrind binary unavailable."
+    }
+  }
+}
