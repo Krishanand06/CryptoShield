@@ -342,10 +342,8 @@ export function Validation({
             </p>
           )}
           <p>
-            To compare a second physical CPU, run the same settings there,
-            export JSON and import it in Experiment Lab. Record both datasets
-            and compare matched compiler flags, classes and sessions. An
-            assembly listing alone supplies no second-CPU timing measurements.
+            Saved runs cover Apple M5 (ARM64) and AMD EPYC (x86-64).
+            The compiler and sampling protocol also differ across those runs.
           </p>
           <a className="btn lavender" href="#formulation">
             <FlaskConical size={16} /> Return to live demo
@@ -354,40 +352,28 @@ export function Validation({
       )}
       {tab === "Research findings" && (
         <section className="card work-card">
-          <h2>From feedback to evidence</h2>
+          <h2>What the timing study measured</h2>
           <div className="table-scroll">
             <table>
               <thead>
                 <tr>
                   <th>Check</th>
-                  <th>Evidence to discuss</th>
+                  <th>Finding</th>
                 </tr>
               </thead>
               <tbody>
                 {[
                   [
-                    "Algorithm choice",
-                    "Compare S&M, masked S&MA and the Montgomery powering ladder using identical arithmetic. Predict the schedule before collecting timings.",
+                    "Close weights (15 / 17)",
+                    "On x86-64, square-and-multiply averaged a 7.74 ns gap with wide arithmetic and a 104.29 ns gap with shift-and-add. The wide-arithmetic interval included zero.",
                   ],
                   [
-                    "Selection and faults",
-                    "Inspect the compiled mask and swap. A discarded product motivates safe-error concerns. The ladder has no deliberate dummy product and still requires independent fault evaluation.",
+                    "Equal weights (16 / 16)",
+                    "The experiment varied one designated exponent bit while keeping both classes at 16 bits set.",
                   ],
                   [
-                    "Closer classes",
-                    "Run HW 15 / 17 and equal-weight 16 / 16. Bit 30 differs in the latter, while both classes maintain weight 16. Compare these with the larger 8 / 24 contrast.",
-                  ],
-                  [
-                    "Validation tools",
-                    "Distinguish the lab’s single Welch statistic from upstream dudect, dynamic Memcheck taint tracking, and symbolic Binsec/Rel.",
-                  ],
-                  [
-                    "Technical clarity",
-                    "Report the timer, class generation, build flags, raw sample counts, effect sizes, uncertainty, and limitations in your own words.",
-                  ],
-                  [
-                    "Platform transfer",
-                    "Record which CPU produced each dataset. Repeat on another physical CPU when available.",
+                    "Timing and runtime trade-off",
+                    "For 15 / 17 on x86-64, the ladder had a smaller observed gap than square-and-multiply with both arithmetic implementations. It averaged 7% faster with wide arithmetic and 28% slower with shift-and-add.",
                   ],
                 ].map(([k, v]) => (
                   <tr key={k}>
@@ -437,11 +423,8 @@ export function Validation({
             </>
           )}
           <p className="interpret">
-            A regular schedule is a testable mitigation. Compare timing evidence
-            and overhead under matched conditions before making a claim about
-            the trade-off. The difference between absolute mean shifts is
-            descriptive. Compare independent runs before interpreting it as a
-            repeatable mitigation effect.
+            These timing results apply to the tested builds, input classes, and hosts.
+            Discarded products in square-and-multiply-always raise a separate safe-error concern that requires fault testing.
           </p>
         </section>
       )}

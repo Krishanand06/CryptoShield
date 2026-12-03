@@ -8,7 +8,7 @@ When an exponent is private, elapsed time can reveal information that the intend
 
 1. Open **Prototype**. Enter any supported nonnegative base and exponent and a positive modulus. Click **Calculate and compare**. The answers and modular operation counts come from the three traces.
 2. Use the **Native timing comparison** panel on the same page. Type a pair of weights from 1 to 32. Enter 16 in both fields to compare bit patterns while holding weight constant. The native runs keep the modulus and public-base distributions controlled across classes.
-3. After a run, review **Measured comparison** directly under the controls. The result summary uses the current dataset and its actual platform, class labels, mean gap and Welch t. Open **Charts and raw data** and save the full dataset JSON before the seminar. Re-import that JSON to display its evidence later.
+3. After a run, review **Measured comparison** directly under the controls. The result summary uses the current dataset and its actual platform, class labels, mean gap and Welch t. Use **Dataset JSON** under **Timing evidence** to save the full dataset before the seminar. Re-import that JSON to display its evidence later.
 
 ## Three algorithms
 

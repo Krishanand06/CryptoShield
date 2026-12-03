@@ -2,7 +2,7 @@
 
 Same math. Different time. Hidden leakage.
 
-A local research application for the BITS Pilani Dubai cryptography seminar. It separates explanatory operation counts, native measurements, and compiler evidence. Open **Prototype** to enter your own base, exponent and modulus and run the native comparison on the same screen. **Algorithm trace** shows individual operations. **Validation** shows compiler output, tool availability and platform limits. Open **Charts and raw data** to export the measurements.
+A local research application for the BITS Pilani Dubai cryptography seminar. It separates explanatory operation counts, native measurements, and compiler evidence. Open **Prototype** to enter your own base, exponent and modulus and run the native comparison on the same screen. **Algorithm trace** shows individual operations. **Validation** shows compiler output, tool availability and platform limits. **Timing evidence** displays charts and exports beneath the measured comparison.
 
 ## Run locally
 
@@ -31,7 +31,7 @@ Run checks with `python -m unittest discover -s backend/tests -v` and `npm test`
 
 1. In **Prototype**, enter base 3, exponent 5, and modulus 7. Compare the answers and operation counts.
 2. Select **Compare all** in Algorithm Studio. Advance three rounds for 3⁵ mod 7 and check that each produces 5.
-3. In the native timing panel, enter the weights you want to compare and run the measurement. Open **Charts and raw data** to show the histogram and the Welch statistic. Then change the comparison to HW 15 vs 17 or equal-weight 16 vs 16.
+3. In the native timing panel, enter the weights you want to compare and run the measurement. The histogram and Welch statistic appear beneath the measured comparison. Then change the comparison to HW 15 vs 17 or equal-weight 16 vs 16.
 4. In Validation, generate the carry assembly and compare a second optimization level. Identify the architecture and distinguish a public loop branch from a secret-dependent branch.
 5. Summarize what was measured, where the evidence is limited, and what a second host or verification tool would add.
 

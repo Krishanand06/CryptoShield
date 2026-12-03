@@ -47,7 +47,19 @@ function App() {
     get<Status>("/api/status")
       .then(S)
       .catch(() => S(null));
-    return () => window.removeEventListener("hashchange", update);
+    let cancelled = false;
+    get<Dataset>("/api/data/saved-hw-15-vs-17")
+      .then((saved) => {
+        if (!cancelled) D((current) => current ?? {
+          ...saved,
+          meta: { ...saved.meta, source: "Saved measurement" },
+        });
+      })
+      .catch(() => { /* A live run or import can still supply the dataset. */ });
+    return () => {
+      cancelled = true;
+      window.removeEventListener("hashchange", update);
+    };
   }, []);
   useEffect(() => {
     document.title =

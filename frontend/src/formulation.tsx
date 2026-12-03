@@ -3,7 +3,7 @@ import { useState } from "react";
 import { keys, modpow, names, trace } from "./math";
 import { fmt, type Dataset, type Status } from "./types";
 
-export const initialExample = { base: "", exponent: "", modulus: "" };
+export const initialExample = { base: "3", exponent: "5", modulus: "7" };
 export type Example = typeof initialExample;
 
 export function exampleValues(example: Example) {
@@ -33,7 +33,7 @@ export function Formulation({ example, onExample, data, status, onData }: {
   return <main className="work-area walkthrough" id="demo-main">
     <header className="walk-heading">
       <h1><span className="headline coral">Timing</span> <span className="headline violet">leakage.</span></h1>
-      <p>Modular exponentiation: same result, different operation counts.</p>
+      <p>Three algorithms compute the same modular power. Does the exponent change how long they take?</p>
     </header>
 
     <div className="demo-grid">
@@ -63,7 +63,7 @@ export function Formulation({ example, onExample, data, status, onData }: {
       {values && <>
       <div className="calculation" aria-live="polite">
         <p><strong>{String(b)}<sup>{String(d)}</sup> mod {String(n)} = {answer}</strong></p>
-        <p>Exponent in binary: <code>{bits}</code>. It has <b>{weight}</b> {weight === 1 ? "one" : "ones"} (its Hamming weight).</p>
+        <p>Exponent bits <code>{bits}</code> · <b>{weight}</b> {weight === 1 ? "bit set" : "bits set"} (Hamming weight)</p>
       </div>
       <div className="table-scroll"><table>
         <thead><tr><th scope="col">Algorithm</th><th scope="col">Answer</th><th scope="col">Modular operations</th></tr></thead>
@@ -85,7 +85,7 @@ export function Formulation({ example, onExample, data, status, onData }: {
           </div>
         </div>
         <p className="provenance">{data.meta.cpu} · {data.meta.opt} · {data.rows.length.toLocaleString()} observations</p>
-        <p>Class A: {data.meta.class_definitions[0]}. Class B: {data.meta.class_definitions[1]}.</p>
+        <p>Class A · {data.meta.class_definitions[0]} / Class B · {data.meta.class_definitions[1]}</p>
         <div className="table-scroll"><table>
           <thead><tr><th scope="col">Algorithm</th><th scope="col">Mean gap (B − A)</th><th scope="col">Welch t</th><th scope="col">Median overhead vs S&amp;M</th></tr></thead>
           <tbody>{data.results.map((row) => <tr key={row.algorithm}>
@@ -95,7 +95,7 @@ export function Formulation({ example, onExample, data, status, onData }: {
           </tr>)}</tbody>
         </table></div>
       </section>
-      <details className="results-panel"><summary>Charts and raw data</summary><ResultView data={data} /></details>
+      <ResultView data={data} />
     </div>}
   </main>;
 }

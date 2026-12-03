@@ -86,12 +86,7 @@ export function ResultView({ data }: { data: Dataset }) {
           </button>
         ))}
       </div>
-      <div className="result-explanation">
-        <h3>{names[row.algorithm]}</h3>
-        <p>Class A ({meta.class_definitions[0]}) averaged <b>{fmt(row.mean[0])} ns</b> per call. Class B ({meta.class_definitions[1]}) averaged <b>{fmt(row.mean[1])} ns</b>. The signed difference (B minus A) was <b>{fmt(row.mean_delta)} ns</b>.</p>
-        <p><strong>{signal}.</strong> This is a statistical screen for the two classes on this run. Small timing gaps can still be present.</p>
-      </div>
-      <details className="secondary-panel"><summary>Graphs and statistical details</summary>
+      <p><strong>{signal}.</strong> Screening threshold |t| ≥ 4.5.</p>
       <div className="metrics">
         <div className="lavender">
           <span>Welch t (B − A)</span>
@@ -115,52 +110,45 @@ export function ResultView({ data }: { data: Dataset }) {
         </div>
       </div>
       <Charts row={row} labels={meta.class_definitions} />
-      <div className="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>Class</th>
-              <th>Observations</th>
-              <th>Mean (ns)</th>
-              <th>Median (ns)</th>
-              <th>SD (ns)</th>
-            </tr>
-          </thead>
-          <tbody>
-            {meta.class_definitions.map((label, g) => (
-              <tr key={label}>
-                <th>
-                  {g ? "B" : "A"} · {label}
-                </th>
-                <td>{fmt(row.n[g], 0)}</td>
-                <td>{fmt(row.mean[g])}</td>
-                <td>{fmt(row.median[g])}</td>
-                <td>{fmt(row.sd[g])}</td>
+      <details className="secondary-panel">
+        <summary>Class statistics and uncertainty</summary>
+        <div className="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Class</th>
+                <th>Observations</th>
+                <th>Mean (ns)</th>
+                <th>Median (ns)</th>
+                <th>SD (ns)</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <div className="interpret">
-        <strong>{signal}</strong>
-        <p>
-          Using |t| ≥ 4.5 as an exploratory flag. The statistic scales the
-          observed difference in means by its estimated standard error. A small
-          value leaves timing differences possible under other inputs or
-          conditions.
-        </p>
-        <p>
-          Approximate 95% interval for B − A:{" "}
-          <b>
-            {row.interval
-              ? `[${fmt(row.interval[0])}, ${fmt(row.interval[1])}] ns`
-              : "unavailable"}
-          </b>
-          . The Welch–Satterthwaite interval assumes independent observations.
-          Scheduling, matched inputs and temporal dependence may change
-          uncertainty.
-        </p>
-      </div>
+            </thead>
+            <tbody>
+              {meta.class_definitions.map((label, g) => (
+                <tr key={label}>
+                  <th>
+                    {g ? "B" : "A"} · {label}
+                  </th>
+                  <td>{fmt(row.n[g], 0)}</td>
+                  <td>{fmt(row.mean[g])}</td>
+                  <td>{fmt(row.median[g])}</td>
+                  <td>{fmt(row.sd[g])}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="interpret">
+          <p>
+            Approximate 95% interval for the mean gap{" "}
+            <b>
+              {row.interval
+                ? `[${fmt(row.interval[0])}, ${fmt(row.interval[1])}] ns`
+                : "unavailable"}
+            </b>
+            . The interval assumes independent observations.
+          </p>
+        </div>
       </details>
     </section>
   );
@@ -176,8 +164,8 @@ export function Experiment({
   const [samples, N] = useState(1000),
     [sessions, S] = useState(2),
     [seed, D] = useState(20261203);
-  const [weightA, setWeightA] = useState("");
-  const [weightB, setWeightB] = useState("");
+  const [weightA, setWeightA] = useState("15");
+  const [weightB, setWeightB] = useState("17");
   const [compiler, C] = useState(""),
     [opt, O] = useState("-O2"),
     [algorithms, A] = useState<Algorithm[]>([...keys]);
@@ -269,7 +257,7 @@ export function Experiment({
   return (
     <section className="walk-section experiment-setup" aria-labelledby="benchmark-title">
         <h2 id="benchmark-title">Native timing comparison</h2>
-        <p>Choose two groups by the number of 1 bits in their exponents.</p>
+        <p>Compare two exponent groups by how many bits are set to 1.</p>
         <form
           onInvalidCapture={(e) => {
             if (e.target instanceof HTMLElement) {
@@ -284,10 +272,10 @@ export function Experiment({
         >
           <fieldset disabled={loading}>
             <div className="form-grid experiment-fields basic-fields">
-              <label>Group A number of 1 bits<input type="number" min="1" max="32" step="1" required value={weightA} onChange={(event) => setWeightA(event.target.value)} /></label>
-              <label>Group B number of 1 bits<input type="number" min="1" max="32" step="1" required value={weightB} onChange={(event) => setWeightB(event.target.value)} /></label>
+              <label>Class A weight<input type="number" min="1" max="32" step="1" required value={weightA} onChange={(event) => setWeightA(event.target.value)} /></label>
+              <label>Class B weight<input type="number" min="1" max="32" step="1" required value={weightB} onChange={(event) => setWeightB(event.target.value)} /></label>
               <label>
-                Samples per group
+                Batches per class
                 <input
                   type="number"
                   min="100"
@@ -328,7 +316,7 @@ export function Experiment({
               </label>)}</div>
             </details>
             <p>
-              {total.toLocaleString()} timed observations planned. Both groups use the same public bases and fixed modulus.
+              {total.toLocaleString()} timed batches planned. Both classes use the same public bases and modulus.
             </p>
             <button className="btn teal" disabled={!cc || !algorithms.length}>
               <Activity size={18} /> Run native experiment
